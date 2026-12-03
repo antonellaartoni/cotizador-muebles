@@ -2,6 +2,8 @@
 
 Un cotizador online para carpinterías chicas: el cliente elige el mueble, mueve las medidas, elige material y extras, y ve **el precio estimado al instante** con un dibujo del mueble acotado. Cuando le cierra, manda el pedido por WhatsApp con todos los datos ya armados.
 
+**Demo en vivo:** https://antonellaartoni.github.io/cotizador-muebles/
+
 > Veta es una carpintería ficticia. Es una demo de [Anto Dev](https://www.instagram.com/antodevar_/) para mostrar cómo una web puede resolver un problema real de un rubro.
 
 ![Captura del cotizador](captura.png)
