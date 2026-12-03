@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veta · Cotizador de muebles a medida</title>
+<meta name="description" content="Cotizá tu mueble a medida en 1 minuto: elegí medidas, material y extras y mirá el precio estimado al instante.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F1E9; --card:#FFFDF9; --ink:#2B2118; --muted:#76685A; --line:#E4D9C9;
+  --accent:#9C4A26; --accent-2:#C77B4A; --ok:#3F6B4A;
+  --r:16px; --shadow:0 1px 2px rgba(43,33,24,.06),0 8px 24px rgba(43,33,24,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px;border-radius:6px}
+
+header{max-width:1180px;margin:0 auto;padding:28px 24px 8px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-family:Fraunces,serif;font-size:26px;font-weight:700;display:flex;align-items:center;gap:10px}
+.logo svg{width:30px;height:30px}
+.pill{font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px;background:var(--card)}
+.hero{max-width:1180px;margin:0 auto;padding:20px 24px 8px}
+.hero h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;max-width:760px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p{color:var(--muted);margin-top:12px;max-width:620px;font-size:17px}
+
+main{max-width:1180px;margin:0 auto;padding:24px;display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+.step{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.step b{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px}
+.step h2{font-size:20px}
+.block+.block{margin-top:26px;padding-top:22px;border-top:1px dashed var(--line)}
+
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.opt{border:1.5px solid var(--line);border-radius:12px;padding:12px 8px;background:#fff;cursor:pointer;text-align:center;transition:border-color .15s,transform .15s,background .15s;min-height:44px}
+.opt:hover{border-color:var(--accent-2)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:#FBF1E9}
+.opt svg{width:40px;height:40px;display:block;margin:0 auto 6px}
+.opt span{font-size:13px;font-weight:600}
+
+.range{margin-bottom:16px}
+.range label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px}
+.range output{font-variant-numeric:tabular-nums;color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;cursor:pointer}
+
+.mats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mat{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px}
+.sw{width:30px;height:30px;border-radius:8px;flex:none;border:1px solid rgba(0,0,0,.12)}
+.mat small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.counter{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;text-align:center}
+.counter div{font-size:13px;font-weight:600;margin-bottom:6px}
+.counter .ctl{display:flex;align-items:center;justify-content:center;gap:8px}
+.counter button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:18px;line-height:1}
+.counter button:hover{border-color:var(--accent)}
+.counter output{min-width:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.checks{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.check{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;min-height:40px}
+.check input{accent-color:var(--accent);width:16px;height:16px}
+
+aside{position:sticky;top:16px;display:grid;gap:16px}
+.preview{padding:14px}
+.preview svg{width:100%;height:auto;display:block;background:repeating-linear-gradient(0deg,transparent 0 23px,#F1E9DC 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,#F1E9DC 23px 24px);border-radius:10px}
+.price .label{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.price .big{font-family:Fraunces,serif;font-size:clamp(30px,3.6vw,42px);line-height:1.1;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.price .cuotas{color:var(--ok);font-weight:600;font-size:14px}
+.breakdown{margin:14px 0;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+.breakdown div{display:flex;justify-content:space-between;padding:4px 0;color:var(--muted)}
+.breakdown div span:last-child{color:var(--ink);font-variant-numeric:tabular-nums}
+.time{font-size:13px;color:var(--muted);background:var(--bg);border-radius:10px;padding:8px 12px;margin-bottom:14px}
+.btn{width:100%;border:0;border-radius:12px;padding:14px 16px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;transition:transform .1s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:#1F7A4D;color:#fff}
+.btn-wa:hover{background:#18653F}
+.btn-ghost{background:transparent;border:1px solid var(--line);margin-top:8px}
+.btn-ghost:hover{border-color:var(--ink)}
+.fine{font-size:12px;color:var(--muted);margin-top:10px}
+
+footer{max-width:1180px;margin:0 auto;padding:8px 24px 40px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer button{background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--ink)}
+
+dialog{border:0;border-radius:var(--r);padding:0;max-width:560px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.25);background:var(--card)}
+dialog::backdrop{background:rgba(43,33,24,.45)}
+.dlg{padding:24px}
+.dlg h3{font-size:22px}
+.dlg p{color:var(--muted);font-size:14px;margin:4px 0 16px}
+.grid2{display:grid;grid-template-columns:1fr 150px;gap:8px 12px;align-items:center;font-size:14px}
+.grid2 input{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.grid2 h4{grid-column:1/-1;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:10px}
+.dlg .row{display:flex;gap:8px;margin-top:18px}
+.dlg .row .btn{flex:1}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;transition:transform .3s;z-index:9}
+.toast.on{transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  main{grid-template-columns:1fr}
+  aside{position:static;order:-1}
+  .types{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:480px){
+  .mats,.counters{grid-template-columns:1fr 1fr}
+  header .pill{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" aria-label="Veta, carpintería a medida">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill="#9C4A26"/><path d="M8 11c5-3 11 3 16 0M8 16c5-3 11 3 16 0M8 21c5-3 11 3 16 0" stroke="#F6F1E9" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    Veta
+  </div>
+  <span class="pill">Carpintería a medida · CABA y GBA</span>
+</header>
+
+<section class="hero">
+  <h1>Tu mueble a medida, <em>cotizado en un minuto</em>.</h1>
+  <p>Elegí el mueble, mové las medidas y mirá el precio al instante. Cuando te cierre, nos mandás el pedido por WhatsApp con todo armado.</p>
+</section>
+
+<main>
+  <section class="card" aria-label="Configurador">
+    <div class="block">
+      <div class="step"><b>1</b><h2>¿Qué mueble necesitás?</h2></div>
+      <div class="types" id="types"></div>
+    </div>
+
+    <div class="block">
+      <div class="step"><b>2</b><h2>Medidas</h2></div>
+      <div class="range"><label for="w">Ancho <output id="wo"></output></label><input type="range" id="w" step="5"></div>
+      <div class="range"><label for="h">Alto <output id="ho"></output></label><input type="range" id="h" step="5"></div>
+      <div class="range"><label for="d">Profundidad <output id="do"></output></label><input type="range" id="d" step="5"></div>
+    </div>
+
+    <div class="block">
+      <div class="step"><b>3</b><h2>Material</h2></div>
+      <div class="mats" id="mats"></div>
+    </div>
+
+    <div class="block">
+      <div class="step"><b>4</b><h2>Interior y extras</h2></div>
+      <div class="counters">
+        <div class="counter"><div>Puertas</div><div class="ctl"><button data-k="doors" data-s="-1" aria-label="Menos puertas">−</button><output id="doors"></output><button data-k="doors" data-s="1" aria-label="Más puertas">+</button></div></div>
+        <div class="counter"><div>Estantes</div><div class="ctl"><button data-k="shelves" data-s="-1" aria-label="Menos estantes">−</button><output id="shelves"></output><button data-k="shelves" data-s="1" aria-label="Más estantes">+</button></div></div>
+        <div class="counter"><div>Cajones</div><div class="ctl"><button data-k="drawers" data-s="-1" aria-label="Menos cajones">−</button><output id="drawers"></output><button data-k="drawers" data-s="1" aria-label="Más cajones">+</button></div></div>
+      </div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="soft"> Herrajes con cierre suave</label>
+        <label class="check"><input type="checkbox" id="install" checked> Colocación en tu casa</label>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="card preview">
+      <svg id="draw" viewBox="0 0 520 380" role="img" aria-label="Vista frontal del mueble"></svg>
+    </div>
+    <div class="card price" aria-live="polite">
+      <div class="label">Precio estimado</div>
+      <div class="big" id="total">—</div>
+      <div class="cuotas" id="cuotas"></div>
+      <div class="breakdown" id="bd"></div>
+      <div class="time" id="time"></div>
+      <button class="btn btn-wa" id="wa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6c-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.2.2-.3.3-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5Z"/></svg>
+        Pedir este mueble por WhatsApp
+      </button>
+      <button class="btn btn-ghost" id="copy">Copiar resumen</button>
+      <p class="fine">Precio orientativo con los valores vigentes del taller. Se confirma con la visita de medición, sin cargo en CABA.</p>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <span>Veta es una carpintería ficticia · Demo de <a href="https://www.instagram.com/antodevar_/" style="color:inherit">Anto Dev</a></span>
+  <span id="upd"></span>
+  <button id="openPanel">Panel del taller</button>
+</footer>
+
+<dialog id="panel" aria-labelledby="ptitle">
+  <form class="dlg" method="dialog" id="pform">
+    <h3 id="ptitle">Panel del taller</h3>
+    <p>Actualizá tus costos cuando cambian los precios. El cotizador se recalcula solo para todos los clientes.</p>
+    <div class="grid2" id="pgrid"></div>
+    <div class="row">
+      <button class="btn btn-ghost" value="reset" id="preset" type="button">Restaurar</button>
+      <button class="btn btn-dark" value="save" id="psave">Guardar precios</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- Datos ---------- */
+const WA_NUMBER = "5491100000000"; // número del taller (ficticio)
+
+const TYPES = {
+  placard:   {name:"Placard",          w:[60,300,180],  h:[180,260,240], d:[45,65,60], doors:3, shelves:3, drawers:2, icon:'<rect x="6" y="4" width="28" height="32" rx="2"/><path d="M15.3 4v32M24.6 4v32"/><circle cx="13" cy="20" r="1"/><circle cx="17.5" cy="20" r="1"/>'},
+  biblioteca:{name:"Biblioteca",       w:[40,240,120],  h:[60,240,180],  d:[25,45,30], doors:0, shelves:4, drawers:0, icon:'<rect x="7" y="4" width="26" height="32" rx="2"/><path d="M7 12h26M7 20h26M7 28h26"/>'},
+  rack:      {name:"Rack de TV",       w:[100,280,180], h:[35,70,50],    d:[30,50,40], doors:2, shelves:0, drawers:2, icon:'<rect x="4" y="14" width="32" height="14" rx="2"/><path d="M14.6 14v14M25.3 14v14M8 28v4M32 28v4"/>'},
+  cocina:    {name:"Bajo mesada",      w:[60,300,160],  h:[80,90,85],    d:[55,60,60], doors:2, shelves:1, drawers:3, icon:'<rect x="5" y="10" width="30" height="24" rx="2"/><path d="M3 10h34M20 10v24M5 17h15M5 24h15"/>'}
+};
+
+const MATS = {
+  blanca: {name:"Melamina blanca",  note:"18 mm · la más elegida", color:"#F4F2EE", edge:"#D9D5CE"},
+  roble:  {name:"Melamina roble",   note:"18 mm · símil madera",   color:"#C49A6C", edge:"#A97E52"},
+  laca:   {name:"MDF laqueado",     note:"color a elección",       color:"#DCE3DA", edge:"#B9C4B6"},
+  pino:   {name:"Pino macizo",      note:"madera natural",         color:"#E3C38E", edge:"#C9A46B"}
+};
+
+// Costos de ejemplo (ARS, dic-2026) — el taller los edita en su panel
+const DEFAULT_COSTS = {
+  blanca:19000, roble:26000, laca:48000, pino:38000,   // $ por m² de placa
+  fondo:6000,          // $ por m² de fondo 3 mm
+  canto:1800,          // $ por metro lineal de canto
+  bisagra:2500, bisagraSuave:6500,       // $ c/u
+  corredera:14000, correderaSuave:26000, // $ por par
+  manoObra:85,         // % sobre materiales
+  colocacion:60000,    // $ fijo
+  cuotas:6             // cuotas sin interés
+};
+const COST_LABELS = [
+  ["Placas ($ por m²)",null],["blanca","Melamina blanca"],["roble","Melamina roble"],["laca","MDF laqueado"],["pino","Pino macizo"],["fondo","Fondo 3 mm"],
+  ["Herrajes",null],["canto","Canto ($/metro)"],["bisagra","Bisagra común"],["bisagraSuave","Bisagra cierre suave"],["corredera","Corredera (par)"],["correderaSuave","Corredera cierre suave"],
+  ["Trabajo",null],["manoObra","Mano de obra (% materiales)"],["colocacion","Colocación ($)"],["cuotas","Cuotas sin interés"]
+];
+
+let costs = JSON.parse(localStorage.getItem("veta-costs") || "null") || {...DEFAULT_COSTS};
+const S = {type:"placard", mat:"blanca", soft:false, install:true};
+
+/* ---------- Utilidades ---------- */
+const $ = id => document.getElementById(id);
+const ars = n => "$ " + Math.round(n).toLocaleString("es-AR");
+const round = (n,step=1000) => Math.round(n/step)*step;
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");setTimeout(()=>el.classList.remove("on"),2200)}
+
+/* ---------- UI: tipos y materiales ---------- */
+$("types").innerHTML = Object.entries(TYPES).map(([k,t])=>
+  `<button class="opt" data-type="${k}" aria-pressed="false"><svg viewBox="0 0 40 40" fill="none" stroke="#2B2118" stroke-width="1.8" stroke-linejoin="round">${t.icon}</svg><span>${t.name}</span></button>`).join("");
+$("mats").innerHTML = Object.entries(MATS).map(([k,m])=>
+  `<button class="opt mat" data-mat="${k}" aria-pressed="false"><i class="sw" style="background:${m.color}"></i><span>${m.name}<small>${m.note}</small></span></button>`).join("");
+
+function setType(k){
+  S.type=k; const t=TYPES[k];
+  [["w",t.w],["h",t.h],["d",t.d]].forEach(([id,[mn,mx,v]])=>{const el=$(id);el.min=mn;el.max=mx;el.value=v});
+  S.doors=t.doors; S.shelves=t.shelves; S.drawers=t.drawers;
+  document.querySelectorAll("[data-type]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.type===k));
+  update();
+}
+function setMat(k){
+  S.mat=k;
+  document.querySelectorAll("[data-mat]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mat===k));
+  update();
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-type]"); if(t) return setType(t.dataset.type);
+  const m=e.target.closest("[data-mat]"); if(m) return setMat(m.dataset.mat);
+  const c=e.target.closest("[data-k]");
+  if(c){ const k=c.dataset.k, lim={doors:8,shelves:10,drawers:6}; S[k]=Math.max(0,Math.min(lim[k],S[k]+ +c.dataset.s)); update(); }
+});
+["w","h","d"].forEach(id=>$(id).addEventListener("input",update));
+$("soft").addEventListener("change",e=>{S.soft=e.target.checked;update()});
+$("install").addEventListener("change",e=>{S.install=e.target.checked;update()});
+
+/* ---------- Cálculo ---------- */
+function quote(){
+  const W=+$("w").value/100, H=+$("h").value/100, D=+$("d").value/100;
+  // despiece simplificado: laterales, techo/piso, divisiones, estantes, puertas, frentes de cajón
+  const cols = Math.max(1, S.doors>0 ? Math.ceil(S.doors/2) : Math.ceil(W/0.9));
+  const divisiones = cols-1;
+  const casco = 2*H*D + 2*W*D + divisiones*H*D;
+  const estantes = S.shelves*W*D;
+  const puertas = S.doors>0 ? W*H*(S.drawers>0?0.8:1) : 0;
+  const cajones = S.drawers*(W/cols)*0.18*1 + S.drawers*(W/cols + 2*D)*0.15; // frente + caja
+  const m2 = casco+estantes+puertas+cajones;
+  const placa = m2*costs[S.mat];
+  const fondo = W*H*costs.fondo;
+  const cantoM = 2*(W+H)*(1+divisiones) + S.shelves*W + S.doors*2*(W/Math.max(1,S.doors)+H) + S.drawers*2*(W/cols+0.18);
+  const canto = cantoM*costs.canto;
+  const herrajes = S.doors*(H>1.2?3:2)*(S.soft?costs.bisagraSuave:costs.bisagra) + S.drawers*(S.soft?costs.correderaSuave:costs.corredera);
+  const materiales = placa+fondo+canto+herrajes;
+  const mano = materiales*costs.manoObra/100;
+  const coloc = S.install?costs.colocacion:0;
+  const total = materiales+mano+coloc;
+  const dias = Math.round(10 + m2*1.2 + (S.mat==="laca"?7:0) + S.drawers);
+  return {W,H,D,m2,placa:placa+fondo,canto,herrajes,mano,coloc,total,cols,dias};
+}
+
+/* ---------- Dibujo SVG ---------- */
+function draw(q){
+  const m=MATS[S.mat], VW=520, VH=380, pad=56;
+  const sc=Math.min((VW-pad*2)/q.W,(VH-pad*2)/q.H);
+  const w=q.W*sc, h=q.H*sc, x=(VW-w)/2, y=(VH-h)/2+6, t=Math.max(4,0.018*sc);
+  let s=`<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="${m.color}"/><stop offset="1" stop-color="${m.edge}" stop-opacity=".55"/></linearGradient>`+
+        (S.mat==="roble"||S.mat==="pino"?`<pattern id="grain" width="60" height="8" patternUnits="userSpaceOnUse"><path d="M0 4 Q15 1 30 4 T60 4" stroke="${m.edge}" stroke-width=".8" fill="none" opacity=".6"/></pattern>`:"")+`</defs>`;
+  s+=`<ellipse cx="${VW/2}" cy="${y+h+6}" rx="${w/2+10}" ry="6" fill="#2B2118" opacity=".08"/>`;
+  s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#g)" stroke="#2B2118" stroke-width="1.5" rx="2"/>`;
+  if(S.mat==="roble"||S.mat==="pino") s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#grain)"/>`;
+  const ix=x+t, iy=y+t, iw=w-2*t, ih=h-2*t, cw=iw/q.cols;
+  const drawerH = S.drawers ? Math.min(ih*0.45, S.drawers*Math.max(14,0.18*sc)) : 0;
+  const drawersPerCol = Math.ceil(S.drawers/q.cols);
+  // interior visible (si no hay puertas)
+  if(!S.doors){
+    s+=`<rect x="${ix}" y="${iy}" width="${iw}" height="${ih-drawerH}" fill="#2B2118" opacity=".07"/>`;
+    for(let i=1;i<=S.shelves;i++){const sy=iy+(ih-drawerH)*i/(S.shelves+1);s+=`<rect x="${ix}" y="${sy-t/2}" width="${iw}" height="${t}" fill="${m.edge}"/>`}
+  }
+  const divTop = S.doors ? iy+ih-drawerH : iy;
+  if(iy+ih>divTop) for(let c=1;c<q.cols;c++) s+=`<line x1="${ix+cw*c}" y1="${divTop}" x2="${ix+cw*c}" y2="${iy+ih}" stroke="#2B2118" stroke-width="1.2"/>`;
+  // puertas
+  if(S.doors){
+    const dh=ih-drawerH, dw=iw/S.doors;
+    for(let i=0;i<S.doors;i++){
+      const dx=ix+dw*i;
+      s+=`<rect x="${dx+1.5}" y="${iy+1.5}" width="${dw-3}" height="${dh-3}" fill="none" stroke="#2B2118" stroke-width="1" opacity=".55" rx="1"/>`;
+      const hx = i%2===0 ? dx+dw-10 : dx+10;
+      s+=`<rect x="${hx-1.5}" y="${iy+dh/2-12}" width="3" height="24" rx="1.5" fill="#2B2118" opacity=".7"/>`;
+    }
+  }
+  // cajones
+  if(S.drawers){
+    let n=0;
+    for(let c=0;c<q.cols && n<S.drawers;c++){
+      const k=Math.min(drawersPerCol,S.drawers-n), dh=drawerH/drawersPerCol;
+      for(let j=0;j<k;j++,n++){
+        const dy=iy+ih-drawerH+dh*j, dx=ix+cw*c;
+        s+=`<rect x="${dx+1.5}" y="${dy+1.5}" width="${cw-3}" height="${dh-3}" fill="none" stroke="#2B2118" stroke-width="1" opacity=".55" rx="1"/><rect x="${dx+cw/2-12}" y="${dy+dh/2-1.5}" width="24" height="3" rx="1.5" fill="#2B2118" opacity=".7"/>`;
+      }
+    }
+  }
+  // cotas
+  const cota = (x1,y1,x2,y2,txt,vert)=> {
+    const mx=(x1+x2)/2,my=(y1+y2)/2;
+    return `<g stroke="#9C4A26" stroke-width="1"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`+
+      (vert?`<line x1="${x1-5}" y1="${y1}" x2="${x1+5}" y2="${y1}"/><line x1="${x2-5}" y1="${y2}" x2="${x2+5}" y2="${y2}"/>`
+           :`<line x1="${x1}" y1="${y1-5}" x2="${x1}" y2="${y1+5}"/><line x1="${x2}" y1="${y2-5}" x2="${x2}" y2="${y2+5}"/>`)+
+      `</g><text x="${vert?mx-10:mx}" y="${vert?my:my-8}" fill="#9C4A26" font-size="13" font-weight="600" font-family="Inter" text-anchor="${vert?"end":"middle"}" dominant-baseline="middle">${txt}</text>`;
+  };
+  s+=cota(x,y-18,x+w,y-18,`${$("w").value} cm`,false);
+  s+=cota(x-18,y,x-18,y+h,`${$("h").value} cm`,true);
+  s+=`<text x="${x+w+14}" y="${y+h}" fill="#76685A" font-size="12" font-family="Inter">prof. ${$("d").value} cm</text>`;
+  $("draw").innerHTML=s;
+}
+
+/* ---------- Render ---------- */
+function update(){
+  ["w","h","d"].forEach(id=>$(id+"o").textContent=$(id).value+" cm");
+  ["doors","shelves","drawers"].forEach(k=>$(k).textContent=S[k]);
+  const q=quote(); draw(q);
+  const lo=round(q.total*0.93), hi=round(q.total*1.07);
+  $("total").textContent = `${ars(lo)} – ${ars(hi)}`;
+  $("cuotas").textContent = `o ${costs.cuotas} cuotas sin interés de ${ars(round(q.total/costs.cuotas,100))}`;
+  $("bd").innerHTML = [
+    [`Placas · ${q.m2.toFixed(1)} m² de ${MATS[S.mat].name.toLowerCase()}`, q.placa],
+    ["Cantos", q.canto], [`Herrajes${S.soft?" cierre suave":""}`, q.herrajes],
+    ["Fabricación", q.mano], ...(S.install?[["Colocación", q.coloc]]:[])
+  ].map(([a,b])=>`<div><span>${a}</span><span>${ars(round(b,100))}</span></div>`).join("");
+  $("time").textContent = `⏱ Entrega estimada: ${q.dias}–${q.dias+5} días hábiles desde la seña`;
+  S.last={q,lo,hi};
+}
+
+function summary(){
+  const {q,lo,hi}=S.last;
+  return `Hola Veta! Quiero cotizar este mueble:\n`+
+  `• ${TYPES[S.type].name} — ${$("w").value} × ${$("h").value} × ${$("d").value} cm (ancho × alto × prof.)\n`+
+  `• Material: ${MATS[S.mat].name}\n`+
+  `• ${S.doors} puertas, ${S.shelves} estantes, ${S.drawers} cajones\n`+
+  `• Herrajes: ${S.soft?"cierre suave":"comunes"} · ${S.install?"con colocación":"sin colocación"}\n`+
+  `Precio estimado en la web: ${ars(lo)} – ${ars(hi)}\n`+
+  `¿Cuándo pueden venir a medir?`;
+}
+$("wa").addEventListener("click",()=>window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(summary())}`,"_blank","noopener"));
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary());toast("Resumen copiado ✓")}catch{toast("No se pudo copiar")}});
+
+/* ---------- Panel del taller ---------- */
+function showUpd(){const d=localStorage.getItem("veta-upd");$("upd").textContent=d?`Precios actualizados el ${d}`:"Precios de ejemplo"}
+function fillPanel(){
+  $("pgrid").innerHTML = COST_LABELS.map(([k,l])=> l===null ? `<h4>${k}</h4>` :
+    `<label for="c-${k}">${l}</label><input id="c-${k}" type="number" min="0" inputmode="numeric" value="${costs[k]}">`).join("");
+}
+$("openPanel").addEventListener("click",()=>{fillPanel();$("panel").showModal()});
+$("preset").addEventListener("click",()=>{costs={...DEFAULT_COSTS};fillPanel()});
+$("pform").addEventListener("submit",()=>{
+  COST_LABELS.forEach(([k,l])=>{ if(l!==null){const v=+$("c-"+k).value; if(v>0) costs[k]=v;} });
+  localStorage.setItem("veta-costs",JSON.stringify(costs));
+  localStorage.setItem("veta-upd",new Date().toLocaleDateString("es-AR"));
+  showUpd(); update(); toast("Precios guardados ✓");
+});
+
+setMat("blanca"); setType("placard"); showUpd();
+</script>
+</body>
+</html>

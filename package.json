@@ -1,0 +1,9 @@
+{
+  "name": "cotizador-muebles",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cotizador online de muebles a medida para carpinterías (demo de Anto Dev)",
+  "scripts": {
+    "start": "npx --yes serve -l 8782 ."
+  }
+}
